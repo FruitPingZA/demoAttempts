@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Add to Cart Button</title>
+  <style>
+    :where(html) {
+      box-sizing: border-box;
+      font-size: 62.5%;
+    }
+
+    :where(*, *::before, *::after) {
+      box-sizing: inherit;
+      padding: 0;
+      margin: 0;
+    }
+
+    :where(img, svg, iframe) {
+      display: block;
+      max-width: 100%;
+    }
+
+    body {
+      background: #ddd;
+      font: normal normal normal normal 16px / 1.2 "system-ui";
+      min-height: 100dvh;
+      display: grid;
+      grid: auto / 1fr;
+      place-items: center;
+    }
+
+    button {
+      position: relative;
+      padding: 2rem 4rem;
+      border: none;
+      border-radius: 2rem;
+      font-family: "Press Start 2P", monospace;
+      font-size: 1.8rem;
+      color: #fff;
+      cursor: pointer;
+      z-index: 0;
+      isolation: isolate;
+      background: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* glowingBorder */
+    button::before {
+      content: "";
+      position: absolute;
+      top: -3px;    
+      left: -3px;
+      right: -3px;
+      bottom: -3px;  
+      border-radius: 2.2rem; 
+      background: conic-gradient(
+        from var(--angle),
+        #8000ff, 
+        #8c33ff,
+        #9933ff,
+        #a366ff,
+        #b399ff,
+        #66ccff,  
+        #66d1ff,
+        #66e0ff,
+        #d600ff,  
+        #ff66ff, 
+        #ff99ff,
+        #ffccff,
+        #8000ff 
+      );
+      opacity: 0;
+      z-index: -2;
+      transition: opacity 0.3s ease;
+      filter: blur(3px); 
+    }
+
+    button:hover::before {
+      opacity: 1;
+      animation: spin 5s linear infinite;
+    }
+
+    /* InnerFace (T2B gradient) */
+    button::after {
+      content: "";
+      position: absolute;
+      inset: 6px;
+      border-radius: calc(2rem - 6px);
+      background: linear-gradient(to bottom, #555, #111); 
+      z-index: -1;
+    }
+
+    /* Textbox inside (B2T) */
+    button span {
+      position: relative;
+      width: 180px;  
+      height: 50px;   
+      padding: 0.5rem 1rem;
+      border-radius: 3rem;
+      background: linear-gradient(to bottom, #111, #555);
+      z-index: 1; 
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+    }
+
+    @property --angle {
+      syntax: "<angle>";
+      inherits: false;
+      initial-value: 0deg;
+    }
+
+    @keyframes spin {
+      to {
+        --angle: 360deg;
+      }
+    }
+  </style>
+</head>
+<body>
+  <button>
+    <span>+ Add to Cart</span>
+  </button>
+</body>
+</html>
+whooooooooooooooooooooooop
